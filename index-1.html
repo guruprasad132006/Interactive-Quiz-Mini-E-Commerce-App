@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechKart — Mini E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <h1>TechKart</h1>
+        <p class="subtitle">Electronics &amp; Workspace Accessories Store</p>
+      </div>
+      <div class="header-badge" id="cart-count-badge" aria-live="polite">
+        Cart: 0 items
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Step 3: Product Catalogue -->
+    <section class="catalogue-section" aria-label="Product Catalogue">
+      <div class="section-header">
+        <h2>Product Catalogue</h2>
+        <div class="filter-group" id="category-filters" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-btn active" data-category="All">All</button>
+          <button type="button" class="filter-btn" data-category="Audio">Audio</button>
+          <button type="button" class="filter-btn" data-category="Peripherals">Peripherals</button>
+          <button type="button" class="filter-btn" data-category="Accessories">Accessories</button>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- Step 6: Interactive Shopping Cart -->
+    <aside class="cart-section" aria-label="Shopping Cart">
+      <div class="section-header">
+        <h2>Shopping Cart</h2>
+        <button type="button" id="clear-cart-btn" class="btn-link hidden">Clear Cart</button>
+      </div>
+
+      <div id="empty-cart-msg" class="empty-cart">
+        Your cart is currently empty. Add products from the catalogue to get started!
+      </div>
+
+      <div id="cart-content" class="hidden">
+        <div class="table-wrapper">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Line Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cart-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Step 5: Totals Summary -->
+        <div class="totals-box">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotal-amount">₹0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Delivery Fee <small>(Free above ₹2,000)</small></span>
+            <span id="delivery-amount">₹0.00</span>
+          </div>
+          <div class="total-row discount-row">
+            <span>Discount <small>(10% off above ₹5,000)</small></span>
+            <span id="discount-amount">-₹0.00</span>
+          </div>
+          <div class="total-row grand-total-row">
+            <span>Grand Total</span>
+            <span id="grand-total-amount">₹0.00</span>
+          </div>
+        </div>
+
+        <button type="button" id="checkout-btn" class="btn-primary btn-full">
+          Preview Checkout
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Step 7: Checkout Preview Dialog -->
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h2 id="dialog-title">Order Summary</h2>
+      <span class="demo-tag">Demonstration Only</span>
+    </div>
+
+    <p class="demo-notice">
+      This is a checkout preview for demonstration purposes. No real payment or order processing takes place.
+    </p>
+
+    <div id="dialog-items" class="dialog-items"></div>
+
+    <div id="dialog-totals" class="dialog-totals"></div>
+
+    <div class="dialog-actions">
+      <button type="button" id="close-dialog-btn" class="btn-secondary">Close</button>
+      <button type="button" id="confirm-demo-btn" class="btn-primary">Confirm Demo Order</button>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container">
+      <p>TechKart Mini E-Commerce App &bull; Built with Vanilla JavaScript &amp; LocalStorage</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
